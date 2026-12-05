@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>山河折纸集 · 小狐游记｜真 3D 立体书游戏</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>山河折纸集 · 小狐游记｜四折真三维互动立体书</title>
   <link rel="stylesheet" href="./styles.css" />
   <script type="importmap">
     {
@@ -14,65 +14,107 @@
   </script>
 </head>
 <body>
-  <!-- True 3D Three.js Pop-Up Book Stage -->
-  <div id="canvas-host" aria-label="山河折纸集真3D互动立体书：左键点击或拖拽机关，拖曳空白绿桌可360度旋转视角，底部滑块或书页边角可实时翻页"></div>
+  <!-- Handcrafted First-Screen Cover Overlay (fades seamlessly into the 3D Pop-Up Desk) -->
+  <section id="cover-screen" class="cover-screen" aria-labelledby="cover-main-title">
+    <img id="cover-bg-img" class="cover-bg-img" src="./assets/maps/hero_cover_bg.webp" alt="" fetchpriority="high" decoding="async" />
+    <div class="cover-vignette" aria-hidden="true"></div>
 
-  <!-- Minimal The-Folded-Atlas Style Corner HUD (fades out cleanly mid-page-turn!) -->
-  <div class="hud">
+    <div class="cover-card">
+      <div class="cover-badge">四折全卷 · 真三维折纸互动绘本</div>
+      <h1 id="cover-main-title" class="cover-title">山河折纸集 · 小狐游记</h1>
+      <p class="cover-subtitle">随小赤狐阿橘翻开四折立体山河——拆信摆渡、旋轮唤荷、拨转幽篁星盘、点亮元夕千灯宝阁。</p>
+
+      <div class="cover-seals" aria-label="四折章节印记预览">
+        <span class="cover-seal-item"><b>渡</b>桃源古渡</span>
+        <span class="cover-seal-item"><b>丰</b>稻香大水坊</span>
+        <span class="cover-seal-item"><b>篁</b>幽篁星盘</span>
+        <span class="cover-seal-item"><b>明</b>万家灯楼</span>
+      </div>
+
+      <ul class="cover-tips" aria-label="核心操作方式">
+        <li>✨ 轻点或拖拽书中发光纸雕机关解谜</li>
+        <li>🔄 拖拽空白绿桌 360° 旋转 · 滚轮或双指缩放</li>
+        <li>📖 拖动右下角滑块实时慢放观赏三维折纸开合</li>
+      </ul>
+
+      <div class="cover-actions">
+        <button type="button" id="btn-enter-book" class="btn-enter-book">启封展卷</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- True 3D Three.js Pop-Up Book Stage -->
+  <div id="canvas-host" aria-label="山河折纸集真三维互动立体书：点击或拖拽书中机关，拖曳空白绿桌可旋转视角，滚轮或双指捏合可缩放，底部滑块可实时翻页"></div>
+
+  <!-- Warm Golden Morning Sunlight / Moonlight Atmospheric Lens Bloom -->
+  <div id="sunlight-glow" class="sunlight-glow" data-mood="spring" aria-hidden="true"></div>
+
+  <!-- Corner HUD (fades out cleanly mid-page-turn) -->
+  <div class="hud hud-hidden" id="hud-root">
     <header class="hud-top">
       <div class="brand-col">
         <div class="brand-row">
           <div class="brand-icon" aria-hidden="true">折</div>
           <div>
             <div class="brand-title">山河折纸集</div>
-            <div class="brand-sub">A CHINESE PAPERCRAFT STORY</div>
+            <div class="brand-sub">四折真三维互动折纸书</div>
           </div>
         </div>
 
         <div class="chapter-meta" id="chapter-meta">
-          <div class="chapter-kicker" id="hud-kicker">CHAPTER 01 / 02 · 桃源</div>
-          <h1 class="chapter-title" id="hud-title">桃源古渡</h1>
+          <div class="chapter-kicker" id="hud-kicker">第一折 · 共四折 · 桃源</div>
+          <h2 class="chapter-title" id="hud-title">桃源古渡</h2>
           <p class="chapter-place" id="hud-place">春风十里 · 桃花渡口</p>
-          <p class="chapter-task" id="hud-task">点开左页火漆小信封，再向右拉动书边红纸拉条摆渡过溪。</p>
+          <p class="chapter-task" id="hud-task">轻点左页花瓣小径旁的「火漆小信封」，开启阿橘的摆渡信途。</p>
         </div>
       </div>
 
       <nav class="controls-col" aria-label="立体书工具栏">
-        <div class="mode-switch" role="group" aria-label="美术表现版本对比切换">
-          <button type="button" class="mode-btn active" id="btn-mode-a" data-mode="A">版本 A · 真3D微缩</button>
-          <button type="button" class="mode-btn" id="btn-mode-b" data-mode="B">版本 B · 白边纸雕</button>
+        <div class="mode-switch" role="group" aria-label="美术表现风格切换">
+          <button type="button" class="mode-btn active" id="btn-mode-a" data-mode="A">真三维微缩</button>
+          <button type="button" class="mode-btn" id="btn-mode-b" data-mode="B">白边纸雕</button>
         </div>
-        <div class="seal-count-pill" id="hud-seals">朱印 0 / 2</div>
-        <button type="button" class="atlas-pill" id="btn-reset-view">⟲ 复位视角</button>
-        <button type="button" class="atlas-pill" id="btn-motion">减弱动效</button>
-        <button type="button" class="atlas-pill" id="btn-audio">🔊 音效</button>
+        <div class="seal-count-pill" id="hud-seals">朱印 0 / 4</div>
         <button type="button" class="atlas-pill" id="btn-map">🗺 舆图</button>
+        <button type="button" class="atlas-pill" id="btn-reset-view">⟲ 复位</button>
+        <button type="button" class="atlas-pill" id="btn-fullscreen" aria-label="切换全屏游玩">⛶ 全屏</button>
+        <button type="button" class="atlas-pill" id="btn-audio">🔊 乐声</button>
+        <button type="button" class="atlas-pill" id="btn-motion">减弱动效</button>
+        <button type="button" class="atlas-pill" id="btn-help" aria-label="打开操作指引">？ 指引</button>
       </nav>
     </header>
+
+    <!-- Gentle Dismissible First-Time Onboarding Strip -->
+    <div class="coach-bar" id="coach-bar" role="region" aria-label="新手操作提示">
+      <span>💡 指引：先点书中<strong>金色光环机关</strong>互动 · 拖空白桌面可 <strong>360° 旋转</strong> · 滚轮/双指可<strong>缩放</strong></span>
+      <button type="button" class="coach-close" id="btn-close-coach" aria-label="关闭新手提示">知道了</button>
+    </div>
 
     <footer class="hud-bottom">
       <div class="story-col" id="story-col">
         <div class="story-kicker" id="hud-story-kicker">🍃 阿橘的信途 · 卷一</div>
         <p class="story-blurb" id="hud-story">暖春三月，戴小竹笠的小赤狐阿橘带着火漆信来到桃花渡口，对岸圆月门前的玉兔渡夫正摇桨相候。</p>
         <div class="story-actions">
-          <button type="button" class="story-link" id="btn-read-page">阅读本页手账 📖</button>
+          <button type="button" class="story-link" id="btn-read-page">阅读本折手账 📖</button>
           <button type="button" class="story-link" id="btn-replay">重玩全书 ↺</button>
         </div>
       </div>
 
-      <!-- Exact The Folded Atlas Bottom-Right Page-Turn Scrubber + Arrows -->
-      <div class="pager-box" aria-label="真3D翻页与搓页控制条">
+      <!-- Bottom-Right Four-Spread Page-Turn Scrubber + Arrows -->
+      <div class="pager-box" aria-label="三维翻页与搓页控制条">
         <div class="pager-top">
-          <span id="pager-mode-label">PAPER TURNS · TABLE ROTATES</span>
-          <span id="pager-num-label">01 / 02</span>
+          <span id="pager-mode-label">翻页进度 · 桌面可旋转</span>
+          <span id="pager-num-label">01 / 04</span>
         </div>
         <div class="pager-row">
           <button type="button" class="pager-arrow" id="btn-prev" aria-label="翻回上一折">←</button>
           <div class="scrubber-wrap">
-            <input type="range" id="page-scrubber" min="0" max="100" step="0.5" value="0" aria-label="拖动滑块实时控制立体书翻页进度" />
+            <input type="range" id="page-scrubber" min="0" max="300" step="1" value="0" aria-label="拖动滑块实时控制四折立体书翻页进度" />
             <div class="scrubber-ticks" aria-hidden="true">
               <span class="tick-dot active" id="tick-0"></span>
               <span class="tick-dot" id="tick-1"></span>
+              <span class="tick-dot" id="tick-2"></span>
+              <span class="tick-dot" id="tick-3"></span>
             </div>
           </div>
           <button type="button" class="pager-arrow" id="btn-next" aria-label="翻往下一折">→</button>
@@ -87,7 +129,7 @@
   <!-- Native <dialog closedby="any"> Story Reader Modal -->
   <dialog id="story-dialog" class="paper-dialog" closedby="any" aria-labelledby="story-modal-title">
     <div class="paper-inner">
-      <div class="paper-kicker" id="story-modal-kicker">PLATE 01 · 折纸手账</div>
+      <div class="paper-kicker" id="story-modal-kicker">第一折 · 折纸手账</div>
       <h2 class="paper-title" id="story-modal-title">桃源古渡</h2>
       <div class="paper-body">
         <p id="story-modal-p1"></p>
@@ -102,13 +144,13 @@
     </div>
   </dialog>
 
-  <!-- Native <dialog closedby="any"> Fold-Out Atlas Map Modal -->
+  <!-- Native <dialog closedby="any"> Four-Chapter Atlas Map Modal -->
   <dialog id="map-dialog" class="paper-dialog" closedby="any" aria-labelledby="map-modal-title">
     <div class="paper-inner">
-      <div class="paper-kicker">THE FOLDED ATLAS · 折纸舆图</div>
-      <h2 class="paper-title" id="map-modal-title">山河两折目录</h2>
+      <div class="paper-kicker">山河四折 · 选章直达</div>
+      <h2 class="paper-title" id="map-modal-title">山河折纸舆图</h2>
       <div class="paper-body">
-        <p>点击任意章节可直接 3D 翻页直达，也可随时拖动空白绿桌 360° 旋转观赏立体折纸结构。</p>
+        <p>点击任意一折可直接驱动真三维书页翻折直达，集齐「渡 · 丰 · 篁 · 明」四枚朱砂印即可圆满通关。</p>
         <div class="map-grid" id="map-grid"></div>
       </div>
       <div class="paper-actions">
@@ -119,17 +161,38 @@
     </div>
   </dialog>
 
-  <!-- Native <dialog closedby="any"> Completion Celebration Modal -->
-  <dialog id="finale-dialog" class="paper-dialog" closedby="any" aria-labelledby="finale-title">
+  <!-- Native <dialog closedby="any"> Interactive Guide Modal -->
+  <dialog id="help-dialog" class="paper-dialog" closedby="any" aria-labelledby="help-modal-title">
     <div class="paper-inner">
-      <div class="paper-kicker">双印圆满 · 桃源稻香</div>
-      <h2 class="paper-title" id="finale-title">渡溪风起，双印生辉！</h2>
+      <div class="paper-kicker">操作与机关指南</div>
+      <h2 class="paper-title" id="help-modal-title">如何把玩这本立体书</h2>
       <div class="paper-body">
-        <p>小赤狐阿橘乘乌篷小舟渡过桃花春溪，又亲手转起八角水坊的木格大风轮，唤醒三朵折纸粉荷——朱砂方印「渡」「丰」已双双落纸！</p>
-        <p>现在可以自由旋转 3D 桌面细赏每一层卡纸结构，或拖动右下角滑块慢动作把玩真 3D 折纸翻页！</p>
+        <ul class="help-list">
+          <li><strong>机关解谜：</strong>每折书页中带有<strong>金色呼吸光环</strong>的信封、拉条、风轮、双环星盘与莲花河灯均可直接点击或按住拖拽。</li>
+          <li><strong>自由赏景：</strong>按住空白绿绒桌面拖动可 360° 环绕旋转；滚动鼠标滚轮或手机双指捏合可远近缩放；点「⟲ 复位」一键回到最佳机位。</li>
+          <li><strong>慢放搓页：</strong>拖动右下角金色滑块（或按键盘左右方向键 <code>←</code> <code>→</code>）可逐帧观察 32 段柔性纸页与立体卡纸折叠收合过程。</li>
+          <li><strong>双画风对比：</strong>顶部可随时无缝切换「真三维微缩」与「白边纸雕」两种立体书工艺表现。</li>
+        </ul>
       </div>
       <div class="paper-actions">
-        <button type="button" class="btn-ghost" id="btn-finale-replay">重玩一遍</button>
+        <form method="dialog">
+          <button type="submit" class="btn-coral" value="close">开始把玩</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog closedby="any"> Four-Seal Grand Finale Modal -->
+  <dialog id="finale-dialog" class="paper-dialog" closedby="any" aria-labelledby="finale-title">
+    <div class="paper-inner">
+      <div class="paper-kicker">四印圆满 · 山河同春</div>
+      <h2 class="paper-title" id="finale-title">渡溪风起，竹韵千灯！</h2>
+      <div class="paper-body">
+        <p>小赤狐阿橘渡过桃花春溪、旋起稻香风轮、对齐幽篁双环星盘，最终点亮千灯宝阁与漫天祈愿孔明灯——四枚朱砂方印「渡」「丰」「篁」「明」已悉数落纸！</p>
+        <p>现在可以点击「🗺 舆图」任意穿梭四折山河，或拖动右下角滑块慢放欣赏整本立体书的开合机械之美。</p>
+      </div>
+      <div class="paper-actions">
+        <button type="button" class="btn-ghost" id="btn-finale-replay">从头重玩</button>
         <form method="dialog">
           <button type="submit" class="btn-coral" value="stay">留在桌台把玩</button>
         </form>
@@ -137,6 +200,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/main.js?v=8"></script>
 </body>
 </html>
