@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { loadTex, makePaperMat, makePageEdgeMat } from './textures.js?v=8';
-import { CHAPTER_META, buildChapter1, buildChapter2, buildChapter3, buildChapter4 } from './chapters3d.js?v=8';
+import { CHAPTER_META, buildChapter1, buildChapter2, buildChapter3, buildChapter4 } from './chapters3d.js?v=9';
 import { sound } from './audio.js';
 
 // =========================================================================

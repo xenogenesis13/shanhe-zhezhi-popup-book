@@ -335,11 +335,11 @@ export function buildChapter1(mode = 'A') {
     addPopup(items, rightPopups, moonGate, { x: 3.95, z: -2.18, side: 'right', foldScaleY: true });
 
     [
-      { x: -4.78, z: -1.18, s: 1.12, side: 'left' },
-      { x: -2.55, z: -2.28, s: 1.04, side: 'left' },
+      { x: -4.92, z: -0.74, s: 0.72, side: 'left' },
+      { x: -2.20, z: -2.18, s: 0.86, side: 'left' },
       { x: -4.35, z: 2.05, s: 1.00, side: 'left' },
-      { x: 2.48, z: -2.28, s: 1.04, side: 'right' },
-      { x: 4.78, z: -0.78, s: 1.08, side: 'right' },
+      { x: 2.04, z: -2.22, s: 0.84, side: 'right' },
+      { x: 4.82, z: -0.58, s: 0.84, side: 'right' },
       { x: 4.18, z: 2.15, s: 0.98, side: 'right' },
     ].forEach((p, idx) => {
       const t = build3DPeachTree(p.s);
@@ -407,7 +407,7 @@ export function buildChapter1(mode = 'A') {
     { key: 'peach_shrub', file: 'peach_shrub.webp', side: 'left', x: -1.78, z: 1.68, h: 0.70, yaw: -0.14, sway: 0.018 },
     { key: 'grass_tuft', file: 'grass_tuft.webp', side: 'left', x: -3.05, z: -0.45, h: 0.48, yaw: 0.10, sway: 0.032, strut: false },
     { key: 'grass_tuft', file: 'grass_tuft.webp', side: 'left', x: -4.48, z: 1.18, h: 0.50, yaw: 0.18, sway: 0.032, strut: false },
-    { key: 'fence', file: 'fence.webp', side: 'left', x: -4.58, z: -0.78, h: 0.54, yaw: 0.22 },
+    { key: 'fence', file: 'fence.webp', side: 'left', x: -4.28, z: -0.72, h: 0.54, yaw: 0.22 },
     { key: 'stone_lantern', file: 'stone_lantern.webp', side: 'left', x: -1.62, z: 0.14, h: 0.80, yaw: 0.16 },
 
     // Right pure-terrain meadows + Twin Stone Lanterns flanking Moon-Gate (clear of red pull-tab at z=0.65!)
@@ -873,8 +873,8 @@ export function buildChapter2(mode = 'A') {
     addPopup(items, leftPopups, bridge, { x: -0.14, z: 0.36, side: 'left', foldScaleY: true, isSpineBridge: true });
 
     [
-      { x: -3.12, z: -1.22, s: 1.08, side: 'left' },
-      { x: -0.92, z: -2.35, s: 0.96, side: 'left' },
+      { x: -3.50, z: -1.04, s: 0.84, side: 'left' },
+      { x: -0.84, z: -1.96, s: 0.68, side: 'left' },
       { x: 4.72, z: -1.12, s: 1.00, side: 'right' },
     ].forEach((p, idx) => {
       const t = build3DPeachTree(p.s);
@@ -1320,7 +1320,7 @@ export function buildChapter3(mode = 'A') {
   if (!isB) craneObj.rotation.y = 0.24;
   craneHead.add(craneObj);
   craneMount.add(craneHead);
-  addPopup(items, leftPopups, craneMount, { x: -1.85, z: -2.78, side: 'left', foldScaleY: true });
+  addPopup(items, leftPopups, craneMount, { x: -2.18, z: -2.92, side: 'left', foldScaleY: true });
 
   const craneMount2 = new THREE.Group();
   const craneWire2 = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.022, 1.82, 6), makePaperMat('#dfd3b5'));
@@ -1377,7 +1377,7 @@ export function buildChapter3(mode = 'A') {
 
   // Flowering Pink Peach/Camellia Trees adding warm pink contrast to the emerald bamboo garden!
   [
-    { x: -1.98, z: -2.48, s: 0.95, h: 1.42, side: 'left', yaw: 0.12 },
+    { x: -1.42, z: -2.42, s: 0.82, h: 1.38, side: 'left', yaw: 0.12 },
     { x: 4.62, z: 0.52, s: 0.98, h: 1.46, side: 'right', yaw: -0.18 },
   ].forEach((pt, idx) => {
     const parent = pt.side === 'left' ? leftPopups : rightPopups;
@@ -1863,7 +1863,7 @@ export function buildChapter4(mode = 'A') {
   // Pines, Night-Blooming Peach Trees & Detailed Flower Bushes strictly on the golden-ochre banks!
   const pineCoords = [
     { x: -4.72, z: -1.15, s: 0.96, side: 'left', yaw: 0.16 },
-    { x: -4.65, z: 1.05, s: 0.92, side: 'left', yaw: 0.18 },
+    { x: -4.74, z: 1.28, s: 0.84, side: 'left', yaw: 0.18 },
     { x: 4.78, z: -0.45, s: 0.98, side: 'right', yaw: -0.18 },
   ];
   pineCoords.forEach((p, idx) => {
@@ -1878,7 +1878,7 @@ export function buildChapter4(mode = 'A') {
   });
 
   [
-    { x: -3.98, z: 0.72, s: 0.94, h: 1.42, side: 'left', yaw: 0.14 },
+    { x: -3.86, z: 1.16, s: 0.80, h: 1.34, side: 'left', yaw: 0.14 },
     { x: 4.58, z: 0.48, s: 0.98, h: 1.46, side: 'right', yaw: -0.18 },
   ].forEach((pt, idx) => {
     const parent = pt.side === 'left' ? leftPopups : rightPopups;
